@@ -1,0 +1,14 @@
+CACHE MANIFEST
+# Runia0 Asistan — v1 (dosyaları değiştirince bu sürümü artır)
+
+CACHE:
+index.html
+style.css
+data.js
+app.js
+logo.png
+logo-256.png
+icon-180.png
+
+NETWORK:
+*

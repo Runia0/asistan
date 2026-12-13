@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr" manifest="offline.appcache">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Runia0 Asistan — İnternetsiz ilk yardım asistanı</title>
+  <meta name="description" content="Runia0 Asistan: internet olmadan çalışan ilk yardım ve acil durum bilgi asistanı. Yanık, kanama, boğulma, kalp masajı, deprem ve daha fazlası.">
+  <meta name="theme-color" content="#07100c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Asistan">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Arka plan: dağlar, ay, yıldızlar, sis -->
+  <div id="bg">
+    <svg id="mtn" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060d0a"/><stop offset=".55" stop-color="#0e1813"/><stop offset="1" stop-color="#15201b"/></linearGradient>
+      <linearGradient id="gfar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a32"/><stop offset="1" stop-color="#121a16"/></linearGradient>
+      <linearGradient id="gmid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2822"/><stop offset="1" stop-color="#0c120f"/></linearGradient>
+      <linearGradient id="gnear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111a15"/><stop offset="1" stop-color="#060a08"/></linearGradient>
+      <radialGradient id="gmoon"><stop offset="0" stop-color="#3dff8c" stop-opacity=".18"/><stop offset="1" stop-color="#3dff8c" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#gsky)"/>
+    <circle cx="1180" cy="200" r="260" fill="url(#gmoon)"/>
+    <circle cx="1180" cy="200" r="32" fill="#e3ede7" opacity=".85"/>
+    <path d="M0 900 L0 458 L12 452 L25 459 L38 457 L50 444 L62 438 L75 418 L88 401 L100 395 L112 403 L125 403 L138 394 L150 387 L162 385 L175 393 L188 382 L200 378 L212 388 L225 391 L238 413 L250 425 L262 419 L275 427 L288 440 L300 449 L312 439 L325 442 L338 449 L350 450 L362 449 L375 454 L388 450 L400 434 L412 427 L425 407 L438 395 L450 383 L462 389 L475 381 L488 374 L500 372 L512 360 L525 359 L538 359 L550 356 L562 340 L575 336 L588 322 L600 316 L612 320 L625 327 L638 337 L650 343 L662 341 L675 349 L688 349 L700 362 L712 365 L725 357 L738 349 L750 347 L762 356 L775 351 L788 357 L800 351 L812 353 L825 359 L838 353 L850 347 L862 360 L875 372 L888 382 L900 388 L912 404 L925 418 L938 423 L950 426 L962 433 L975 436 L988 439 L1000 429 L1012 435 L1025 440 L1038 432 L1050 426 L1062 432 L1075 431 L1088 425 L1100 427 L1112 419 L1125 417 L1138 427 L1150 424 L1162 423 L1175 422 L1188 412 L1200 401 L1212 397 L1225 408 L1238 398 L1250 391 L1262 386 L1275 379 L1288 356 L1300 346 L1312 352 L1325 354 L1338 359 L1350 359 L1362 354 L1375 361 L1388 358 L1400 352 L1412 356 L1425 360 L1438 375 L1450 384 L1462 385 L1475 389 L1488 386 L1500 377 L1512 380 L1525 377 L1538 368 L1550 373 L1562 365 L1575 370 L1588 377 L1600 379 L1600 900 Z" fill="url(#gfar)" opacity=".9"/>
+    <path d="M0 900 L0 515 L12 524 L25 539 L38 542 L50 555 L62 551 L75 557 L88 562 L100 560 L112 556 L125 559 L138 564 L150 568 L162 571 L175 576 L188 567 L200 564 L212 571 L225 573 L238 562 L250 561 L262 563 L275 562 L288 551 L300 549 L312 552 L325 557 L338 553 L350 557 L362 560 L375 570 L388 586 L400 591 L412 585 L425 573 L438 567 L450 566 L462 572 L475 569 L488 571 L500 580 L512 576 L525 575 L538 586 L550 589 L562 595 L575 598 L588 593 L600 596 L612 598 L625 589 L638 584 L650 586 L662 593 L675 606 L688 611 L700 610 L712 613 L725 620 L738 625 L750 634 L762 646 L775 668 L788 670 L800 682 L812 684 L825 684 L838 675 L850 672 L862 670 L875 666 L888 672 L900 681 L912 667 L925 655 L938 653 L950 641 L962 644 L975 648 L988 643 L1000 637 L1012 639 L1025 633 L1038 628 L1050 630 L1062 630 L1075 639 L1088 637 L1100 626 L1112 624 L1125 614 L1138 607 L1150 605 L1162 593 L1175 588 L1188 591 L1200 589 L1212 593 L1225 586 L1238 579 L1250 578 L1262 577 L1275 566 L1288 558 L1300 541 L1312 542 L1325 541 L1338 544 L1350 550 L1362 543 L1375 545 L1388 546 L1400 557 L1412 562 L1425 557 L1438 557 L1450 563 L1462 569 L1475 571 L1488 562 L1500 559 L1512 557 L1525 547 L1538 538 L1550 525 L1562 511 L1575 501 L1588 493 L1600 492 L1600 900 Z" fill="url(#gmid)"/>
+    <path d="M0 900 L0 705 L12 703 L25 702 L38 699 L50 697 L62 700 L75 700 L88 701 L100 706 L112 711 L125 715 L138 720 L150 725 L162 724 L175 723 L188 723 L200 726 L212 720 L225 716 L238 715 L250 715 L262 714 L275 709 L288 702 L300 696 L312 698 L325 698 L338 701 L350 706 L362 705 L375 707 L388 703 L400 703 L412 704 L425 703 L438 707 L450 709 L462 711 L475 714 L488 713 L500 710 L512 713 L525 714 L538 714 L550 710 L562 718 L575 721 L588 724 L600 728 L612 729 L625 727 L638 726 L650 721 L662 721 L675 721 L688 723 L700 720 L712 720 L725 719 L738 715 L750 713 L762 709 L775 706 L788 708 L800 706 L812 698 L825 693 L838 685 L850 681 L862 681 L875 679 L888 676 L900 670 L912 670 L925 671 L938 675 L950 677 L962 674 L975 675 L988 670 L1000 666 L1012 665 L1025 666 L1038 662 L1050 659 L1062 656 L1075 656 L1088 654 L1100 656 L1112 649 L1125 643 L1138 640 L1150 633 L1162 633 L1175 628 L1188 627 L1200 624 L1212 624 L1225 623 L1238 623 L1250 625 L1262 627 L1275 625 L1288 620 L1300 615 L1312 615 L1325 613 L1338 611 L1350 613 L1362 613 L1375 615 L1388 622 L1400 626 L1412 626 L1425 623 L1438 628 L1450 629 L1462 627 L1475 624 L1488 620 L1500 616 L1512 620 L1525 623 L1538 623 L1550 620 L1562 621 L1575 623 L1588 625 L1600 627 L1600 900 Z" fill="url(#gnear)"/>
+  </svg>
+    <div id="stars"></div>
+    <div class="fog f1"></div>
+    <div class="fog f2"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Açılış ekranı -->
+  <div id="splash">
+    <div class="sp-center">
+      <button id="logo-btn" class="logo-btn" aria-label="Asistanı aç">
+        <span class="ring r1"></span>
+        <span class="ring r2"></span>
+        <span class="ring r3"></span>
+        <img src="logo-256.png" alt="Runia0" class="sp-logo">
+      </button>
+      <div class="sp-title">Runia0 <span>Asistan</span></div>
+      <div class="sp-sub">Doğru bilgi. Hızlı yardım. <em>Her zaman yanında.</em></div>
+      <svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30 H220 L232 30 L242 12 L252 48 L264 4 L276 54 L286 30 L300 30 L310 22 L320 30 H600"/>
+      </svg>
+      <div class="sp-hint">Başlamak için logoya dokun</div>
+    </div>
+    <div class="sp-foot">✓ İnternet gerekmez · Tüm bilgiler cihazında</div>
+  </div>
+
+  <!-- Uygulama -->
+  <div id="app" style="display:none">
+    <header class="top">
+      <button id="menu-btn" class="ibtn only-phone" aria-label="Kategoriler">☰</button>
+      <div id="brand" class="brand" title="Açılışı tekrar oynat">
+        <img src="logo.png" alt="Runia0">
+        <div class="bt"><b>Asistan</b><span>İnternetsiz bilgi asistanı</span></div>
+      </div>
+      <div class="call-wrap">
+        <svg class="ecg-s left" viewBox="0 0 160 30" aria-hidden="true"><path d="M0 15 H100 L108 15 L114 5 L120 25 L126 2 L132 28 L138 15 H160"/></svg>
+        <a class="call112" href="tel:112">
+          <span class="ph">📞</span>
+          <span class="ct"><b>112'yi Ara</b><small>Acil durumlarda hemen arayın</small></span>
+        </a>
+        <svg class="ecg-s right" viewBox="0 0 160 30" aria-hidden="true"><path d="M0 15 H22 L28 15 L34 5 L40 25 L46 2 L52 28 L58 15 H160"/></svg>
+      </div>
+      <div class="offline only-wide"><span>✓</span><div><b>İnternet Gerekmez</b><small>Tüm bilgiler cihazında</small></div></div>
+      <button id="info-btn" class="ibtn only-phone" aria-label="Bilgi">ℹ︎</button>
+    </header>
+
+    <main class="main">
+      <aside id="cats" class="panel">
+        <div class="panel-h"><span>▦</span> Kategoriler <button class="panel-close only-phone">✕</button></div>
+        <div id="cat-list"></div>
+      </aside>
+
+      <section class="center">
+        <div class="hero only-wide">
+          <img src="logo-256.png" alt="">
+          <div class="hero-t">Runia0 <span>Asistan</span></div>
+          <div class="hero-s">Doğru bilgi. Hızlı yardım. <em>Her zaman yanında.</em></div>
+        </div>
+        <div class="chatbox">
+          <div class="src-badge only-wide">🛡 Güvenilir kaynaklar: <span>Kızılay & uluslararası ilk yardım kılavuzları</span></div>
+          <div id="chat"></div>
+          <form id="form" autocomplete="off">
+            <input id="q" type="text" placeholder="Sorununu yaz…" autocorrect="off" autocapitalize="sentences" maxlength="200">
+            <button type="submit" class="send" aria-label="Gönder">➤</button>
+          </form>
+        </div>
+        <div class="quick-h only-wide">⭐ Hızlı Öneriler</div>
+        <div id="chips"></div>
+      </section>
+
+      <aside id="info" class="panel">
+        <div class="panel-h"><span>ℹ︎</span> Bu uygulama nedir? <button class="panel-close only-phone">✕</button></div>
+        <p>Runia0 Asistan, internet olmadan da çalışan, ilk yardım ve acil durum bilgileri sunan <b>akıllı bir arama sistemidir</b>. Gerçek bir yapay zekâ değildir. Yazdıklarını analiz edip önceden hazırlanmış bilgilerden en uygun cevabı bulur.</p>
+        <div class="warn-h">⚠️ Unutma!</div>
+        <p>Ciddi bir durumda vakit kaybetmeden <b>112</b>'yi ara. Bu uygulama profesyonel tıbbi yardımın ve ilk yardım eğitiminin yerini tutmaz.</p>
+        <div class="warn-h green">📚 Kaynaklar</div>
+        <p class="small">AHA 2025 Temel Yaşam Desteği kılavuzu, Kızılay ve Avrupa Resüsitasyon Konseyi ilk yardım önerileri, AFAD afete hazırlık bilgileri, Sağlık Bakanlığı Ulusal Zehir Danışma Merkezi (114).</p>
+      </aside>
+    </main>
+
+    <footer class="foot only-wide">
+      <img src="logo.png" alt=""><span>Yaşam kurtarmak için bilgi, her zaman hazır.</span>
+      <span class="sp"></span><span>🛡 Güvenilir bilgiler · v1.0 · <a href="https://github.com/Runia0" target="_blank" rel="noopener">Runia0</a></span>
+    </footer>
+    <div id="shade"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
