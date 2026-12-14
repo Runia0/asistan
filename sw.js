@@ -1,5 +1,5 @@
 // Yeni tarayıcılar için çevrimdışı önbellek (iOS 9 bunun yerine offline.appcache kullanır)
-var CACHE = 'asistan-v1';
+var CACHE = 'asistan-v2';
 var FILES = ['./', 'index.html', 'style.css', 'data.js', 'app.js', 'logo.png', 'logo-256.png',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) {
